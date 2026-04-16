@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>User Form</title>
+</h:head>
+
+<h:body>
+    <ui:composition>
+
+        <h:form id="userForm">
+
+            <h2>User Registration</h2>
+
+            <p:outputLabel for="name" value="Name:" />
+            <p:inputText id="name"
+                         value="#{userBean.name}"
+                         styleClass="input-field" />
+
+            <br/>
+
+            <p:outputLabel for="email" value="Email:" />
+            <p:inputText id="email"
+                         value="#{userBean.email}" />
+
+            <br/>
+
+            <p:outputLabel for="role" value="Role:" />
+            <p:selectOneMenu id="role"
+                             value="#{userBean.role}">
+                <f:selectItem itemLabel="Admin" itemValue="admin" />
+                <f:selectItem itemLabel="User" itemValue="user" />
+            </p:selectOneMenu>
+
+            <br/>
+
+            <p:commandButton value="Save"
+                             action="#{userBean.save}"
+                             update="userForm" />
+
+            <p:commandButton value="Reset"
+                             action="#{userBean.reset}"
+                             styleClass="secondary-btn" />
+
+        </h:form>
+
+    </ui:composition>
+</h:body>
+</html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="http://java.sun.com/jsf/html" xmlns:f="http://java.sun.com/jsf/core" xmlns:ui="http://java.sun.com/jsf/facelets" xmlns:p="http://primefaces.org/ui">
+
+<head>
+    <title>User Form</title>
+</head>
+
+<body>
+    
+
+        <form id="userForm">
+
+            <h2>User Registration</h2>
+
+            <label for="name">Name:</label>
+            <input type="text" id="name" class="input-field" data-bind="userBean.name"/>
+
+            <br/>
+
+            <label for="email">Email:</label>
+            <input type="text" id="email" data-bind="userBean.email"/>
+
+            <br/>
+
+            <label for="role">Role:</label>
+            <select id="role" data-bind="userBean.role"><option value="admin">Admin</option>
+<option value="user">User</option></select>
+
+            <br/>
+
+            <button data-action="userBean.save">Save</button>
+
+            <button data-action="userBean.reset">Reset</button>
+
+        </form>
+
+    
+</body>
+</html>
