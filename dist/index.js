@@ -1,12 +1,15 @@
 import { readFileSync, writeFileSync } from "fs";
-import { transformJSF } from "./converter.js";
+import { clean_JSF } from "./main.js";
+import { join, dirname, basename, extname } from "path";
 const inputFile = process.argv[2];
-const outputFile = process.argv[3] || "kat-" + inputFile;
 if (!inputFile) {
-    console.error("Usage: katharsis <input.xhtml> [output.html]");
+    console.error("Usage: katharsis <input.xhtml> [output.xhtml]");
     process.exit(1);
 }
+const dir = dirname(inputFile);
+const name = basename(inputFile, extname(inputFile));
+const outputFile = process.argv[3] || join(dir, `kat-${name}.xhtml`);
 const input = readFileSync(inputFile, "utf-8");
-const output = transformJSF(input);
+const output = clean_JSF(input);
 writeFileSync(outputFile, output);
 console.log(`[Katharsis] converted → ${outputFile}`);

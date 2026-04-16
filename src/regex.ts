@@ -1,5 +1,5 @@
 import {Element_Rule} from "./types.js";
-import {strip_binding, tag, void_tag} from "./utils.js";
+import {process_binding, tag, void_tag} from "./utils.js";
 
 export const RULES: Element_Rule[] = [
     {
@@ -8,14 +8,14 @@ export const RULES: Element_Rule[] = [
             type:        "text",
             id:          $el.attr("id") ?? "",
             class:       $el.attr("styleClass") ?? "",
-            "data-bind": strip_binding($el.attr("value") ?? ""),
+            "data-bind": process_binding($el.attr("value") ?? ""),
         }),
     },
     {
         tag:     "p\\:commandButton",
         replace: ($el) => tag("button", {
             id:            $el.attr("id") ?? "",
-            "data-action": strip_binding($el.attr("action") ?? ""),
+            "data-action": process_binding($el.attr("action") ?? ""),
         }, $el.attr("value") ?? "Submit"),
     },
     {
@@ -49,7 +49,7 @@ export const RULES: Element_Rule[] = [
 
                      return tag("select", {
                          id:          $el.attr("id") ?? "",
-                         "data-bind": strip_binding($el.attr("value") ?? ""),
+                         "data-bind": process_binding($el.attr("value") ?? ""),
                      }, options);
                  },
     },

@@ -1,6 +1,6 @@
 import {attr_map} from "./types.js";
 
-const strip_binding = (val: string) => val.replace(/#\{|\}/g, "");
+const process_binding = (val: string) => val;
 
 const attrs = (map: attr_map): string =>
     Object.entries(map)
@@ -14,4 +14,4 @@ const tag = (name: string, attrMap: attr_map, inner = "") =>
 const void_tag = (name: string, attrMap: attr_map) =>
     `<${name} ${attrs(attrMap)} />`;
 
-export {strip_binding, attrs, tag, void_tag};
+export {process_binding, attrs, tag, void_tag};

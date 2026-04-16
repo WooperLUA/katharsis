@@ -2,12 +2,12 @@
   "name": "katharsis",
   "version": "1.0.0",
   "description": "A tool to clean JSF out of primeface ",
-  "main": "index.ts",
+  "main": "src/index.ts",
   "type": "module",
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "dev": "ts-node src/index.ts"
+    "dev": "node --loader ts-node/esm src/index.ts"
   },
   "author": "Wooper",
   "license": "ISC",
